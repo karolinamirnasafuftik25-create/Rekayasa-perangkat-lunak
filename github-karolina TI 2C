@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// Nested struct (di dalam node)
+struct Data {
+    char nama[50];
+    int nilai[3]; // array (misal: 3 nilai)
+};
+
+// Node double linked list
+struct Node {
+    struct Data data;   // nested struct
+    struct Node *prev;
+    struct Node *next;
+};
+
+// Head pointer
+struct Node *head = NULL;
+
+// Fungsi membuat node baru
+struct Node* createNode(char nama[], int nilai[]) {
+    struct Node *newNode = (struct Node*) malloc(sizeof(struct Node));
+    
+    strcpy(newNode->data.nama, nama);
+    for (int i = 0; i < 3; i++) {
+        newNode->data.nilai[i] = nilai[i];
+    }
+
+    newNode->prev = NULL;
+    newNode->next = NULL;
+
+    return newNode;
+}
+
+// Tambah node di akhir
+void insertLast(char nama[], int nilai[]) {
+    struct Node *newNode = createNode(nama, nilai);
+
+    if (head == NULL) {
+        head = newNode;
+    } else {
+        struct Node *temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newNode;
+        newNode->prev = temp;
+    }
+}
+
+// Tampilkan data
+void display() {
+    struct Node *temp = head;
+
+    while (temp != NULL) {
+        printf("Nama: %s\n", temp->data.nama);
+        printf("Nilai: ");
+        for (int i = 0; i < 3; i++) {
+            printf("%d ", temp->data.nilai[i]);
+        }
+        printf("\n-----------------\n");
+
+        temp = temp->next;
+    }
+}
+
+// Program utama
+int main() {
+    int nilai1[3] = {80, 85, 90};
+    int nilai2[3] = {70, 75, 78};
+
+    insertLast("Andi", nilai1);
+    insertLast("Budi", nilai2);
+
+    printf("Data Double Linked List:\n");
+    display();
+
+    return 0;
+}
